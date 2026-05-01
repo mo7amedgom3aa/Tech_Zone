@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone - أفضل اللابتوبات في مكان واحد</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0F172A;
+            --primary-blue: #2563EB;
+            --primary-white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid var(--primary-white);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-dark) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23ffffff" fill-opacity="0.05" width="1200" height="800"/><circle fill="%232563EB" fill-opacity="0.1" cx="200" cy="200" r="100"/><circle fill="%230F172A" fill-opacity="0.1" cx="1000" cy="300" r="80"/><circle fill="%232563EB" fill-opacity="0.08" cx="400" cy="600" r="60"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--primary-white);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-img {
+            position: relative;
+            z-index: 2;
+        }
+
+        .laptop-mockup {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.4));
+            animation: float-laptop 4s ease-in-out infinite;
+        }
+
+        @keyframes float-laptop {
+            0%, 100% { transform: translateY(0px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            background: linear-gradient(45deg, var(--primary-white), #e2e8f0);
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            color: var(--primary-dark) !important;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,255,255,0.4);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 5rem 0;
+            background: var(--primary-white);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .product-card {
+            background: var(--primary-white);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+            height: 550px; /* ارتفاع أكبر للصور */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-dark));
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(37,99,235,0.15);
+            border-color: var(--primary-blue);
+        }
+
+        /* صورة المنتج - DIV جاهز للصور */
+        .product-image {
+            width: 100%;
+            height: 200px; /* ارتفاع ثابت للصور */
+            border-radius: 15px;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            border: 2px solid #f1f5f9;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        /* Placeholder للصور لو مفيش صور */
+        .product-image-placeholder {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            opacity: 0.5;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-specs {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .buy-btn {
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-dark));
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            color: var(--primary-white) !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37,99,235,0.4);
+            color: var(--primary-white) !important;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37,211,102,0.6);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--primary-white);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-dark));
+            z-index: 10001;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+            }
+            
+            .product-card {
+                height: 520px;
+                margin-bottom: 2rem;
+            }
+            
+            .product-image {
+                height: 180px;
+            }
+            
+            .whatsapp-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-laptop me-2"></i>TechZone
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">المنتجات</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li> -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>أفضل اللابتوبات في <span style="color: var(--primary-white);">مكان واحد</span></h1>
+                        <p>اكتشف مجموعتنا المختارة بعناية من أحدث اللابتوبات بأفضل الأسعار وجودة عالية مضمونة</p>
+                        <a href="#products" class="cta-btn">
+                            <i class="fas fa-shopping-cart me-2"></i>تسوق الآن
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center hero-img">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjMjU2M0VCIiByeD0iMjUiLz4KPHBhdGggZD0iTTIwMCAxMDAgTDMwMCAxMjAgTDI4MCAxODAgTDIyMCAxNjAgWiIgZmlsbD0iI0ZGRkZGRiIvPgo8Y2lyY2xlIGN4PSIyNTAiIGN5PSIxNDAiIHI9IjQwIiBmaWxsPSIjMEYxNzJBIi8+Cjwvc3ZnPgo=" alt="Laptop" class="laptop-mockup">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center mb-5">
+                    <h2 class="section-title">منتجاتنا المميزة</h2>
+                    <p class="section-subtitle">اختر اللابتوب المناسب لاحتياجاتك من مجموعتنا المختارة</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Dell Inspiron 15 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <!-- DIV جاهز للصورة - حط صورتك هنا -->
+                        <div class="product-image">
+                            <img src="download.jpg" >
+                            <div class="product-image-placeholder">
+                                <i class="fab fa-dell"></i>
+                            </div>
+                        </div>
+                        
+                        <h3 class="product-title">Dell Inspiron 15</h3>
+                        <div class="product-price">18,000 <span>جنيه</span></div>
+                        <div class="product-specs">
+                            Intel i5 | 8GB RAM | 512GB SSD
+                        </div>
+                        <a href="https://wa.me/201234567890?text=مرحبا! مهتم بشراء Dell Inspiron 15 بسعر 18000 جنيه 📱" class="buy-btn" target="_blank">
+                            <i class="fas fa-whatsapp me-2"></i>اطلب الآن
+                        </a>
+                    </div>
+                </div>
+
+                <!-- HP Pavilion 14 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                       
+                        <div class="product-image">
+                           <img src="516RPFISMtL._AC_SX679_.jpg">
+                            <div class="product-image-placeholder">
+                                <i class="fab fa-hp"></i>
+                            </div>
+                        </div>
+                        
+                        <h3 class="product-title">HP Pavilion 14</h3>
+                        <div class="product-price">21,000 <span>جنيه</span></div>
+                        <div class="product-specs">
+                            Intel i7 | 16GB RAM | 512GB SSD
+                        </div>
+                        <a href="https://wa.me/201234567890?text=مرحبا! مهتم بشراء HP Pavilion 14 بسعر 21000 جنيه 📱" class="buy-btn" target="_blank">
+                            <i class="fas fa-whatsapp me-2"></i>اطلب الآن
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lenovo IdeaPad 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <!-- DIV جاهز للصورة - حط صورتك هنا -->
+                        <div class="product-image">                         
+                             <img src="71L9ekN9P+L._AC_SL1500_.jpg">
+                            <div class="product-image-placeholder">
+                                <!-- <i class="fab fa-linux"></i> -->
+                            </div>
+                        </div>
+                        
+                        <h3 class="product-title">Lenovo IdeaPad 3</h3>
+                        <div class="product-price">16,500 <span>جنيه</span></div>
+                        <div class="product-specs">
+                            Ryzen 5 | 8GB RAM | 256GB SSD
+                        </div>
+                        <a href="https://wa.me/201234567890?text=مرحبا! مهتم بشراء Lenovo IdeaPad 3 بسعر 16500 جنيه 📱" class="buy-btn" target="_blank">
+                            <i class="fas fa-whatsapp me-2"></i>اطلب الآن
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 TechZone. جميع الحقوق محفوظة | أفضل اللابتوبات بأفضل الأسعار 💻</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/201234567890?text=مرحبا! أنا مهتم بشراء لابتوب من TechZone 📱" 
+       class="whatsapp-btn" target="_blank" title="تواصل واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll Progress
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
